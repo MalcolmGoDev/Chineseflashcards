@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Flashcards</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header>
+            <h1>🀄 Chinese Flashcards</h1>
+            <div class="stats" id="stats">
+                <span class="stat"><span class="stat-num" id="dueCount">0</span> due</span>
+                <span class="stat"><span class="stat-num" id="totalCount">0</span> total</span>
+                <span class="stat streak">🔥 <span id="streakCount">0</span></span>
+            </div>
+        </header>
+
+        <!-- Main Views -->
+        <main>
+            <!-- Study View -->
+            <div id="studyView" class="view active">
+                <div class="card-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="card-inner" id="cardInner">
+                            <div class="card-front">
+                                <div class="character" id="character">你好</div>
+                                <button class="speak-btn" onclick="event.stopPropagation(); speak()">🔊</button>
+                            </div>
+                            <div class="card-back">
+                                <div class="pinyin" id="pinyin">nǐ hǎo</div>
+                                <div class="meaning" id="meaning">Hello</div>
+                                <div class="example" id="example"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls" id="controls" style="display: none;">
+                    <p class="hint">How well did you know it?</p>
+                    <div class="rating-buttons">
+                        <button class="rate-btn again" onclick="rateCard(0)">Again<br><small>1 min</small></button>
+                        <button class="rate-btn hard" onclick="rateCard(1)">Hard<br><small>10 min</small></button>
+                        <button class="rate-btn good" onclick="rateCard(2)">Good<br><small>1 day</small></button>
+                        <button class="rate-btn easy" onclick="rateCard(3)">Easy<br><small>3 days</small></button>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">🎉</div>
+                    <h2>All caught up!</h2>
+                    <p>No cards due for review</p>
+                    <button class="btn primary" onclick="showView('addView')">Add New Cards</button>
+                </div>
+            </div>
+
+            <!-- Add Card View -->
+            <div id="addView" class="view">
+                <h2>Add New Card</h2>
+                <form id="addForm" onsubmit="addCard(event)">
+                    <div class="form-group">
+                        <label>Chinese Character(s) *</label>
+                        <input type="text" id="newCharacter" placeholder="你好" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pinyin *</label>
+                        <input type="text" id="newPinyin" placeholder="nǐ hǎo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>English Meaning *</label>
+                        <input type="text" id="newMeaning" placeholder="Hello" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Example Sentence (optional)</label>
+                        <input type="text" id="newExample" placeholder="你好，我叫...">
+                    </div>
+                    <button type="submit" class="btn primary">Add Card</button>
+                </form>
+
+                <div class="quick-add">
+                    <h3>Quick Add Common Words</h3>
+                    <div class="quick-buttons" id="quickButtons"></div>
+                </div>
+            </div>
+
+            <!-- Browse View -->
+            <div id="browseView" class="view">
+                <h2>All Cards</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search cards..." oninput="filterCards()">
+                </div>
+                <div class="card-list" id="cardList"></div>
+            </div>
+        </main>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" onclick="showView('studyView')" data-view="studyView">
+                <span class="nav-icon">📚</span>
+                <span>Study</span>
+            </button>
+            <button class="nav-btn" onclick="showView('addView')" data-view="addView">
+                <span class="nav-icon">➕</span>
+                <span>Add</span>
+            </button>
+            <button class="nav-btn" onclick="showView('browseView')" data-view="browseView">
+                <span class="nav-icon">📋</span>
+                <span>Browse</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
